@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>saikoro108</title>
+<style>
+@font-face{font-family:Outfit;src:url("./Outfit.ttf") format("truetype");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+:root{--blue:#0094C8;--ink:#172642;--muted:#667692;--line:40px}
+body{margin:0;color:var(--ink);font-family:Outfit,Arial,"Yu Gothic UI","Hiragino Sans",sans-serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:white;border:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:14px;font-weight:600;border-radius:9px;padding:0 14px;height:40px}
+button:enabled:is(:hover,:focus-visible,:active):not(:where(.primary,.edge button)){color:var(--blue)}
+button,a{-webkit-tap-highlight-color:transparent}
+button:disabled{color:#bcc6d6;cursor:default;background:white}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header,nav,.row,.brand{display:flex;align-items:center;justify-content:space-between}
+header{height:76px;padding:0 5%;border-bottom:1px solid #dfe5ef}
+.brand{font-size:32px;font-weight:700;gap:7px;letter-spacing:-1px}
+.brand svg{width:34px;height:36px;color:var(--blue)}
+.outline{border:1px solid #d7dfeb}
+main{min-height:calc(100vh - 76px);background:
+ radial-gradient(circle,#cad5e5 .85px,transparent 1px) center calc(var(--line) / 2)/5px var(--line),
+ radial-gradient(circle,#cad5e5 .85px,transparent 1px) center -2.5px/var(--line) 5px white;
+ padding:40px 0 80px}
+article{width:min(740px,90%);margin:auto}
+nav{height:40px}
+h1{margin:0;font-size:34px;color:var(--blue);letter-spacing:-1px;background:white;padding-right:14px}
+small{font-size:16px;color:var(--muted);font-weight:500;letter-spacing:1px;margin-left:12px}
+.controls{display:flex;gap:10px;background:white;padding-left:10px}
+.controls button{width:40px;padding:0;border-radius:50%}
+figure{margin:0;min-height:320px;display:grid;place-items:center;position:relative;padding:16px 0}
+
+
+
+
+form{margin-top:40px}
+label{font-weight:bold;display:flex;align-items:center;gap:9px;height:40px;font-size:18px}
+label svg{color:var(--blue)}
+input{border:0;border-bottom:2px solid #8597b3;background:transparent;width:100%;min-width:0;height:60px;padding:0 4px;font-size:18px;border-radius:0}
+input:focus{outline:none;border-color:var(--blue)}
+input::placeholder{color:#8795ab;font-size:16px}
+.row{gap:24px}
+.primary{background:var(--blue);color:white;white-space:nowrap;height:48px;padding:0 24px;font-size:16px}
+output{display:block;line-height:40px;color:var(--blue);font-weight:bold}
+[hidden]{display:none!important}
+@media(max-width:560px){header{height:64px}main{padding-top:20px;min-height:calc(100vh - 64px)}h1{font-size:28px}figure{min-height:280px}form{margin-top:20px}.row{gap:12px}.primary{padding:0 14px;font-size:14px}input::placeholder{font-size:14px}}
+
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+
+#photo{display:block;max-width:100%;max-height:60vh;object-fit:contain}
+figure{grid-template-columns:minmax(0,1fr);margin-top:20px}
+#caption{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;line-height:1.6;margin:0;padding:10px 16px;background:#e2f6fd;overflow-y:auto;height:calc(2 * var(--line));align-content:safe center}
+#empty{color:var(--muted);text-align:center}
+#empty button{margin:12px auto;color:var(--blue)}
+
+#tools button{font-size:13px;padding:0 10px;height:34px}
+
+
+
+
+
+
+
+
+
+
+textarea{width:100%;font:inherit;line-height:1.7;padding:12px 14px;border-radius:10px;border:1px solid #b9c7df;resize:vertical;min-height:92px;color:inherit;outline-color:var(--blue)}
+
+@media(max-width:560px){header{padding:0 3%}.brand{font-size:25px;gap:4px}.brand svg{width:26px}header button{padding:0 9px;font-size:13px;gap:4px}#tools{padding:10px}#tools .actions{width:100%;gap:4px}#tools button{padding:0 6px}#caption{font-size:15px}}
+
+</style>
+<link rel="stylesheet" href="home.css">
+<header>
+<button class="brand" aria-label="saikoro108 ホーム"><svg viewBox="0 0 34 34" aria-hidden="true" style="stroke-width:2.4"><path d="M2 11H23V32H2Z"/><path d="M2 11 11 2H32V23L23 32M23 11 32 2"/></svg>108</button>
+<div id="playNav" class="actions">
+<button id="helpButton" aria-label="ヘルプ" aria-haspopup="dialog" aria-controls="helpDialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.4 2.7c-1 .5-1.4 1-1.4 2.1M12 17h.01"/></svg><span>ヘルプ</span></button>
+<a id="post" target="_blank" rel="noopener noreferrer" aria-label="Xで進捗をポストする（新しいタブ）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h5l13 18h-5ZM21 3l-7.5 8.5M10.5 14L3 21"/></svg>進捗をポスト</a>
+</div>
+</header>
+<dialog id="helpDialog" aria-labelledby="helpTitle">
+<div class="row"><h2 id="helpTitle">ヘルプ</h2><button id="closeHelp" aria-label="閉じる">✕</button></div>
+<h3 class="about" aria-label="saikoro108とは"><svg viewBox="0 0 34 34" aria-hidden="true" style="stroke-width:2.4"><path d="M2 11H23V32H2Z"/><path d="M2 11 11 2H32V23L23 32M23 11 32 2"/></svg>108とは</h3>
+<p>事前に募集した作問テーマを12個選出して<br>各9問の出題を行う企画です</p>
+<h3>出題時間</h3>
+<p>毎時間ごとにテーマが変わり<br>0分から40分まで5分おき9回出題されます</p>
+<h3>おことわり</h3>
+<p>昨日の夜から作り出したので間に合わない場合があります<br>画面下部の出題者のXでのお知らせをご確認ください</p>
+<h3>出題者</h3>
+<p><a href="https://x.com/saikoro2357" target="_blank" rel="noopener noreferrer">ダブリング（saikoro2357）</a></p>
+</dialog>
+<main>
+<section id="home">
+<div id="stage">
+<svg id="cube" viewBox="0 0 620 580" tabindex="0" aria-label="進捗の立方体。ドラッグまたは矢印キーで回転できます"></svg>
+
+</div>
+<section id="panel">
+<div id="upcoming">
+<div id="summary"><div><h1>正解数</h1><strong id="total">0</strong><small>/108</small></div></div>
+<div><div class="nextLabel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>出題予定時刻</div>
+<time id="nextTime" aria-live="polite">未設定</time></div>
+
+</div>
+<progress max="108" value="0" aria-label="全体の正解数"></progress>
+<div id="edges" aria-label="テーマ別の問題" tabindex="0"></div>
+
+</section>
+</section>
+<article hidden>
+<div id="trail"><button id="back"><svg viewBox="0 0 34 34" aria-hidden="true" style="stroke-width:2.4"><path d="M2 11H23V32H2Z"/><path d="M2 11 11 2H32V23L23 32M23 11 32 2"/></svg><span>ホームへ</span></button></div>
+<nav><h1><span id="number"></span></h1>
+<div class="controls"><button id="prev" class="outline" aria-label="前の問題"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button id="next" class="outline" aria-label="次の問題"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div></nav>
+
+<figure>
+
+<img id="photo" alt="問題画像" hidden>
+<div id="empty" hidden><span id="notice">問題を準備中です。</span></div>
+</figure>
+<p id="caption" aria-label="補足" hidden></p>
+
+<form>
+<div class="row"><input id="answer" aria-label="解答" placeholder="解答を入力してください" autocomplete="off" required><button class="primary">解答する<svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
+<output id="result" aria-live="polite"></output></form>
+</article></main>
+<div id="tip" hidden aria-hidden="true"></div>
+<script src="home.js"></script>
+<script src="home.js"></script>
+<script src="play.js"></script>
+</html>
